@@ -86,10 +86,10 @@ export function monthlyTrend(
 }
 
 export function exportCSV(expenses: Expense[]): void {
-  const header = 'Date,Amount,Category,Description';
+  const header = 'Date,Category,Amount,Description';
   const rows = expenses.map(
     e =>
-      `${e.date},${e.amount.toFixed(2)},${e.category},"${e.description.replace(/"/g, '""')}"`
+      `${e.date},${e.category},${e.amount.toFixed(2)},"${e.description.replace(/"/g, '""')}"`
   );
   const csv = [header, ...rows].join('\n');
   const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
